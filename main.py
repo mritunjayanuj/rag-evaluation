@@ -1,3 +1,4 @@
+from src.generator import build_prompt, call_llm
 from src.chunker import create_chunks
 from src.loader import load_documents
 from src.embedder import get_embedding
@@ -16,15 +17,17 @@ def main():
 
     print('Index built')
 
-    test_query = "What is diabetes?"
+    test_query = "Who is mritunjay"
 
     query_emb = get_embedding(test_query)
 
     result = store.search(query_emb, top_k=3)
+    contexts = [r['meta']['text'] for r in result]
+    prompt = build_prompt(test_query, contexts)
 
-    print('=========== Retrieval Result =============')
-    for r in result:
-        print(r)
+    answer = call_llm(prompt)
+
+    print(answer)
 
 
 if __name__ == '__main__':

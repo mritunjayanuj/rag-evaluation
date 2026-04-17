@@ -8,7 +8,7 @@ class VectorStore:
 
     def add(self, embeddings, meta):
         self.vectors.append(embeddings)
-        self.metadata.append(self.metadata)
+        self.metadata.append(meta)
 
     
     def cosine_similarity(self, a, b):
@@ -17,7 +17,7 @@ class VectorStore:
         norm_a = np.linalg.norm(a)
         norm_b = np.linalg.norm(b)
 
-        if norm_a == 0 and norm_b == 0:
+        if norm_a == 0 or norm_b == 0:
             return 0
         
         return dot/(norm_a * norm_b)
